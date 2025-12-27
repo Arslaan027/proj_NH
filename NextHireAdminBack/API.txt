@@ -1,0 +1,80 @@
+Sytrex (Sync + Track + Express)
+
+
+
+Employee API:
+1. **GET /Employees**: Retrieves a list of all Employees in the system. (✔)
+API ===> http://localhost:3001/ESSController/employees
+
+2. **GET /Employee**: Retrieves a list of single Employee in the system. (✔)
+API ===> http://localhost:3001/ESSController/employees/:id
+
+3. **POST /Employee**: Post a new Employee. (✔)
+API ===> http://localhost:3001/ESSController/employees
+
+4. **UPDATE /Employee**: Update a Employee. (✔)
+API ===> http://localhost:3001/ESSController/employees/:empId
+
+5. **DELETE /Employee**: Soft Delete a Employee. (✔)
+API ===> http://localhost:3001/ESSController/employees/:empId
+
+6. **PATCH /Employee**: Soft Deleted Employee Restored. (✔)
+API ===> http://localhost:3001/ESSController/employees/:empId
+
+7. **POST /Employee**: Login for emp0loyee. (✔)
+API ===> http://localhost:3001/ESSController/login
+
+8. **GET /Employee**: get the employees based on managers name. (✔)
+API ===> http://localhost:3001/ESSController/employees/manager/:reportingManager
+
+
+Managers API:
+1. **GET /managers**: Retrieves a list of all managers in the system. (✔)
+API ===> http://localhost:3001/ESSController/getAllManagers 
+BODY ===> "accessRole": "manager"
+
+2. **GET /manager**: Retrieves a list of single managers in the system. (✔)
+API ===> http://localhost:3001/ESSController/getAllManagers/:id
+BODY ===> "accessRole": "manager"
+
+
+Leave API: 
+1. **GET /leave**: Retrieves a list of all leave in the system. (✔)
+API ===> http://localhost:3001/ESSController/getAllLeaves
+
+2. **GET /leave**: Retrieves a list of leave based on empID in the system. (✔)
+API ===> http://localhost:3001/ESSController/getLeaveByEmpId/:empId
+
+3. **POST /leave**: Post a leave. (✔)
+API ===> http://localhost:3001/ESSController/addLeave
+
+4. **PUT /leave**: Update leave Status (Manager/HR). (✔)
+API ===> http://localhost:3001/ESSController/leaves/status
+
+
+AssignedWork API: 
+1. **GET /AssignedWork**: Retrieves a list of all AssignedWork in the system.  (✔)
+API ===> http://localhost:3001/ESSController/task
+
+2. **GET /AssignedWork**: Retrieves a list of AssignedWork based on empID in the system. (✔)
+API ===> http://localhost:3001/ESSController/task/:id
+
+3. **POST /AssignedWork**: Post a AssignedWork. (Only Manager)  (✔)
+API ===> http://localhost:3001/ESSController/assigntask
+
+4. **PATCH /AssignedWork**: Update AssignedWork Status. (Assigned Employee) (✔)
+API ===> http://localhost:3001/ESSController/tasks/1/status
+
+
+Ticket API: 
+1. **GET /Ticket**: Retrieves a list of all Ticket in the system.(Only IT Admin) (✔)
+API ===> http://localhost:3001/ESSController/raiseTicket
+
+2. **GET /Ticket**: Retrieves a list of Ticket based on empID in the system.(Only IT Admin) (✔)
+API ===> http://localhost:3001/ESSController/raiseTicket/:raisedBy/empId
+
+3. **PUT /Ticket**: Post a Ticket. (✔)
+API ===> http://localhost:3001/ESSController/tickets/:id/status
+
+4. **POST /Ticket**: Post a Ticket. (✔)
+API ===> http://localhost:3001/ESSController/raiseTicket

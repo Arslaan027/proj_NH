@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* width */
+::-webkit-scrollbar {
+  width: 0px;
+  background-color: #000;
+}
+
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+:root {
+  --primary-color: #2bb24d;
+  --secondary-color: #2596be;
+  --tertiary-color: #2596be;
+  /* font-family: "Roboto"; */
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #888;
+  border-radius: 5px;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 10px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #faf9f9;
+}
+
+.gm-style-iw-d {
+  overflow: hidden !important;
+  padding-right: 10px;
+  padding-bottom: 5px;
+}
+
+.gm-style-iw-ch {
+  display: none;
+}
+
+.gm-style-iw-chr {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+
+.align-sub {
+  vertical-align: sub;
+}
+
+/* i want primary color to be #098647 */

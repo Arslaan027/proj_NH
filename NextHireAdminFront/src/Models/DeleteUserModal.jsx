@@ -1,0 +1,62 @@
+// Models/DeleteUserModal.jsx
+import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Button } from "@heroui/react";
+
+const DeleteUserModal = ({ isOpen, onClose, onConfirm, user }) => {
+  if (!user) return null;
+
+  const handleBackdropClick = (e) => {
+    if (e.target === e.currentTarget) onClose();
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="fixed inset-0 z-[1000] flex items-center justify-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={handleBackdropClick}
+        >
+          {/* Backdrop */}
+          <motion.div
+            className="absolute inset-0 bg-black/40"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          />
+
+          {/* Modal */}
+          <motion.div
+            className="relative bg-white rounded-xl shadow-xl w-[90vw] max-w-md p-6 z-[1001]"
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.8 }}
+          >
+            <h2 className="text-lg font-semibold mb-4">Delete User</h2>
+            <p className="mb-6">
+              Are you sure you want to delete user <strong>{user.Name}</strong>?
+            </p>
+
+            <div className="flex justify-end gap-3">
+              <Button size="sm" variant="flat" onPress={onClose}>
+                Cancel
+              </Button>
+              <Button
+                size="sm"
+                className="bg-red-500 text-white"
+                onPress={onConfirm}
+              >
+                Delete
+              </Button>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+};
+
+export default DeleteUserModal;
